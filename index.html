@@ -220,8 +220,8 @@ body.lt .box{border-style:solid;background:#fff}
 body.lt .box.on{background:var(--ok);color:#fff;box-shadow:2px 2px 0 var(--edge);border-color:var(--edge)}
 body.lt .box.y.on{background:#2563eb}
 .box.on::after{content:"✓";font-weight:900}
-#dayL .box:disabled{cursor:not-allowed}
-#dayL .box:not(.on):disabled{opacity:.5}
+#dayL .box:disabled,#meL .box:disabled{cursor:not-allowed}
+#dayL .box:not(.on):disabled,#meL .box:not(.on):disabled{opacity:.5}
 .card{padding:16px 16px;margin-top:22px}
 .card h4{font-family:KOM;font-weight:400;font-size:22px;display:flex;align-items:center;gap:8px}
 .hint{font-size:13.5px;color:var(--mut)}
@@ -457,7 +457,8 @@ const doneN=()=>cfg.days.filter((_,i)=>done(i)).length;
 const openN=()=>cfg.days.filter((_,i)=>isOpen(i)).length;
 const BLAME=["اليوم ده عدى وانت ما عملتش اللي عليك. ما تخليش اللي بعده زيه.","اليوم ده راح من غير ما تجيب ١٠٠٪. اللي بعده لسه في إيدك، ما تضيّعوش.","ما كملتش اللي عليك في اليوم ده، وده باين بالأحمر. عوّض في اللي جاي ومتكررهاش."];
 const todayIdx=()=>{const s=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});return Math.round((Date.parse(s+"T12:00:00Z")-Date.parse(START+"T12:00:00Z"))/864e5)};
-const failed=i=>i<todayIdx()&&!done(i);
+const isPast=i=>i<todayIdx(); // القفل للأيام اللي عدّت بس — النهاردة واللي جاي التعليم والتعديل مفتوحين
+const failed=i=>isPast(i)&&!done(i);
 const failedN=()=>cfg.days.filter((_,i)=>failed(i)).length;
 const dcal=(i,cls="")=>{const d=dayDate(i);return `<div class="dcal ${cls}"><i>${mon(d)}</i><b>${dnum(d)}</b></div>`};
 
@@ -506,7 +507,7 @@ function onboard(step=1,u={}){
     $("#spok").onclick=()=>{if(!pick)return toast("اختار مادة التخصص الأول 🎯");if(u.only){U.spec=pick;LS.set("m28_user",U);closeM();render();toast("✅ اتسجلت مادة التخصص");return}onboard(2,{name:u.name,spec:pick})};return}
   if(step===2){modal(`<div class="big">🎒</div><h3>الأسبوع ده اليوم الدوار مدرسة؟</h3><p>جدولك الأساسي: مدرسة أربع وخميس، وسنتر تاريخ أحد وثلاثاء وخميس. لو اليوم الدوار (أحد/اثنين/ثلاثاء) بقى مدرسة الأسبوع ده، علّمه هنا — مهام جدولك المكتوب زي ما هي من غير أي تغيير.</p><div class="choice"><button data-s="1"><span>🏫</span><div><b>أيوه، اليوم الدوار مدرسة</b><small>اليوم الدوار مدرسة الأسبوع ده</small></div></button><button data-s="0"><span>🏠</span><div><b>لأ، اليوم الدوار فاضي</b><small>جدولك الأساسي الكامل</small></div></button></div>`);
     document.querySelectorAll("#modal [data-s]").forEach(b=>b.onclick=()=>onboard(3,{name:u.name,spec:u.spec,school:b.dataset.s==="1"}));return}
-  const sc=u.school,camp=`<div><span>⛺</span><span>الكامب كله <b>٢٥ يوم</b>، من ${WD[0]} ${fmtD(dayDate(0))} لحد ${WD[24]} ${fmtD(dayDate(24))}. أول يومين عدّوا من غير ١٠٠٪ ومتعلمين بالأحمر، وأي يوم يعدي من غير ١٠٠٪ هيبقى أحمر. كل يوم بيفتح لوحده الساعة ١٢ بالليل، وتشوف فيه مهامك، والتعليم على «ذاكرت» و«حليت» من تبويب «التراكمات» في صفحتك.</span></div><div><span>📚</span><span>الجدول ده <b>موادك الأربعة</b>: عربي وإنجليزي وتاريخ وبرمجة (1)–(23).${sc?" ومادة التخصص بتاعتك إنت هتنظمها مع نفسك.":""}</span></div><div><span>${(SPECS.find(x=>x[0]===u.spec)||[,"","🎯"])[2]}</span><span>مادة التخصص بتاعتك <b>${(SPECS.find(x=>x[0]===u.spec)||[,""])[1]}</b>: نظّم مهامها مع نفسك جنب جدول الكامب.</span></div>`;
+  const sc=u.school,camp=`<div><span>⛺</span><span>الكامب كله <b>٢٥ يوم</b>، من ${WD[0]} ${fmtD(dayDate(0))} لحد ${WD[24]} ${fmtD(dayDate(24))}. أول يومين عدّوا من غير ١٠٠٪ ومتعلمين بالأحمر، وأي يوم يعدي من غير ١٠٠٪ هيبقى أحمر. كل يوم بيفتح لوحده الساعة ١٢ بالليل، وتشوف فيه مهامك وتعلّم على «ذاكرت» و«حليت» من صفحة اليوم نفسه، واليوم اللي يعدي بيقفل تعليمه وتعديله.</span></div><div><span>📚</span><span>الجدول ده <b>موادك الأربعة</b>: عربي وإنجليزي وتاريخ وبرمجة (1)–(23).${sc?" ومادة التخصص بتاعتك إنت هتنظمها مع نفسك.":""}</span></div><div><span>${(SPECS.find(x=>x[0]===u.spec)||[,"","🎯"])[2]}</span><span>مادة التخصص بتاعتك <b>${(SPECS.find(x=>x[0]===u.spec)||[,""])[1]}</b>: نظّم مهامها مع نفسك جنب جدول الكامب.</span></div>`;
   const nt=sc?`<div><span>🏫</span><span>المدرسة مش عائق كبير بالنسبة لك، المهم تنظم وقتك لما ترجع منها.</span></div><div><span>😴</span><span>لو إنت من النوع اللي بيحب ينام: نام شوية لما ترجع، وبعدها قوم خلّص اللي وراك.</span></div><div><span>⚡</span><span>لو مش بتحب تنام وبتقدر تكمل اليوم: كمّل وخلّص حاجتك كلها وبعدين نام.</span></div><div><span>💛</span><span>وبإذن الله المحتوى خفيف عليك شوية، ومفيش ضغط مع المدرسة.</span></div>`
    :`<div><span>⏳</span><span>إنت مش رايح المدرسة… لازم تحس بقيمة الوقت ده. تخيّل إن عندك وقت كبير جدًا تقدر تخلّص فيه <b>أكتر من نص اللي عليك</b> في فترة الصبح بس لحد الضهر.</span></div><div><span>😴</span><span>ممكن تنام بعد الضهر، وبقية اليوم، سواء عندك دروس أو لأ، تخلّص الباقي بكل هدوء.</span></div><div><span>🔥</span><span>استغل الوقت ده كويس… الأيام دي هتفرق معاك جدًا.</span></div>`;
   modal(`<div class="big">${sc?"🏫":"🏠"}</div><h3>تنويه مهم يا ${esc(u.name.split(" ")[0])} 👇</h3><div class="nl">${nt}${camp}</div><button class="btn pri wide" id="ok">فهمت… يلا نبدأ الكامب 🔥</button>`);
@@ -523,15 +524,16 @@ function openDay(i,push=true){
 }
 function pct(i){const s=score(i);return s.tot?s.n/s.tot:0}
 function drawDay(){
-  const i=cur,ts=tasks(i),p=dp(i),pc=pct(i);
+  const i=cur,ts=tasks(i),p=dp(i),pc=pct(i),past=isPast(i);
+  if(past)editing=false;
   const r2=(n,t)=>{const r=40,c=2*Math.PI*r;return `<svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="${r}" fill="none" style="stroke:var(--line)" stroke-width="4"/><circle cx="43" cy="43" r="${r}" fill="none" style="stroke:var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,n/t))}"/></svg>`};
   const opt=v=>["ar","en","hi","sp"].concat(v==="ot"?["ot"]:[]).map(k=>`<option value="${k}" ${k===v?"selected":""}>${k==="sp"&&spInfo()?spInfo()[2]+" ":""}${sjName(k)}</option>`).join("");
   const body=editing?`<div class="thead" style="grid-template-columns:1fr"><span>✏️ عدّل مهامك زي ما يناسبك: غيّر، ضيف، أو امسح</span></div>${ed.map((x,k)=>`<div class="edrow"><select data-es="${k}">${opt(x.s)}</select><div class="in"><input data-et="${k}" value="${esc(x.t)}" placeholder="اسم الدرس"><input data-ed="${k}" value="${esc(x.d)}" placeholder="تفاصيل صغيرة (اختياري)"></div><button class="del" data-ex="${k}" aria-label="امسح">✕</button></div>`).join("")}<div class="edbar"><button class="btn" data-eadd>➕ ضيف مهمة</button><button class="btn" data-ereset>↩️ رجّع الأصل</button></div><div class="edbar"><button class="btn pri" data-esave>💾 حفظ التعديل</button><button class="btn" data-ecancel>إلغاء</button></div>`
    :`<div class="pbar"><i style="width:${pc*100}%"></i></div><div class="plbl" id="plbl"></div>
    <div class="thead"><span>الدرس</span><span>ذاكرت</span><span>حليت</span></div>
-   ${ts.map((x,k)=>{const v=(p.t||{})[k]||[];return `<div class="task"><div class="tt"><span class="sj c-${x.s}">${sjName(x.s)}</span><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div></div><button class="box ${v[0]?"on":""}" data-tk="${k}.0" aria-label="ذاكرت — مقفول" title="🔒 مقفول" disabled></button><button class="box y ${v[1]?"on":""}" data-tk="${k}.1" aria-label="حليت — مقفول" title="🔒 مقفول" disabled></button></div>`}).join("")}`;
+   ${ts.map((x,k)=>{const v=(p.t||{})[k]||[];return `<div class="task"><div class="tt"><span class="sj c-${x.s}">${sjName(x.s)}</span><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div></div><button class="box ${v[0]?"on":""}" data-tk="${k}.0" aria-label="ذاكرت${past?" — مقفول":""}" title="${past?"🔒 اليوم ده عدى":"ذاكرت"}" ${past?"disabled":""}></button><button class="box y ${v[1]?"on":""}" data-tk="${k}.1" aria-label="حليت${past?" — مقفول":""}" title="${past?"🔒 اليوم ده عدى":"حليت"}" ${past?"disabled":""}></button></div>`}).join("")}`;
   $("#dayL").innerHTML=`<div class="bar"><button class="back" data-close>→</button><b>اليوم ${ar(i+1)} · ${WD[i]}</b></div><div class="inner">
-  <div class="paper pnl"><div class="ph">${dcal(i)}<span class="edit-b" aria-label="التعديل والتعليم مقفولين">🔒 مقفول</span><span class="tab">مطلوب منك النهارده ✍️</span><h3>مهام اليوم</h3><p>${WD[i]} ${fmtD(dayDate(i))} · ${U&&U.school?"🏫 نسخة اليوم الدوار مدرسة":"🏠 جدولك الأساسي"}</p></div>
+  <div class="paper pnl"><div class="ph">${dcal(i)}${past?`<span class="edit-b" aria-label="اليوم ده عدى — التعديل والتعليم مقفولين">🔒 مقفول</span>`:`<button class="edit-b" data-edit>✏️ عدّل مهامي</button>`}<span class="tab">مطلوب منك النهارده ✍️</span><h3>مهام اليوم</h3><p>${WD[i]} ${fmtD(dayDate(i))} · ${U&&U.school?"🏫 نسخة اليوم الدوار مدرسة":"🏠 جدولك الأساسي"}</p></div>
    ${FLEX[i]?`<div class="hint" style="background:var(--gold);color:#12382f;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:700">🌀 ${FLEX[i]}</div>`:""}${NOTES[i]?`<div class="hint" style="border:2px dashed var(--gold);border-radius:12px;padding:10px 12px;margin:10px 0">💡 ${NOTES[i]}</div>`:""}${failed(i)?`<div class="blame" style="margin:10px 0"><b>❌ فشلت في اليوم ده</b>${BLAME[i%BLAME.length]}</div>`:""}${CENTER.has(i)?`<div class="hint" style="margin:10px 0">🏫 سنتر تاريخ النهاردة</div>`:""}
    ${body}</div>
   <div class="card pnl"><h4>💭 تقييم اليوم</h4><div class="hint">كان يومك عامل إزاي النهارده؟</div><div class="moods">${MOODS.map((m,k)=>`<button class="mood ${p.m===k?"on":""}" data-m="${k}"><span>${m[0]}</span>${m[1]}</button>`).join("")}</div><textarea class="note" id="note" placeholder="اكتب حاجة عن يومك… إيه اللي كان صعب؟ إيه اللي فرّحك؟">${esc(p.note||"")}</textarea></div>
@@ -546,7 +548,7 @@ function upLbl(){const pc=pct(cur);$("#dayL .pbar i").style.width=pc*100+"%";$("
 $("#dayL").addEventListener("click",e=>{
   if(e.target.closest("[data-close]"))return history.back();
   const p=dp(cur);
-  if(e.target.closest("[data-edit],[data-tk],[data-eadd],[data-ereset],[data-ex],[data-esave],[data-ecancel]")){toast("🔒 التعديل والتعليم مقفولين من صفحة اليوم");return}
+  if(isPast(cur)&&e.target.closest("[data-edit],[data-tk],[data-eadd],[data-ereset],[data-ex],[data-esave],[data-ecancel]")){toast("🔒 اليوم ده عدى — التعديل والتعليم مقفولين فيه");return}
   if(e.target.closest("[data-edit]")){editing=true;ed=JSON.parse(JSON.stringify(tasks(cur)));drawDay();return}
   if(e.target.closest("[data-ecancel]")){editing=false;drawDay();return}
   if(e.target.closest("[data-eadd]")){ed.push({s:U&&U.spec?"sp":"ar",t:"",d:""});drawDay();const ins=document.querySelectorAll("#dayL [data-et]");ins[ins.length-1].focus();return}
@@ -573,7 +575,7 @@ function accum(){const o=[];for(let i=0;i<25;i++){if(!isOpen(i))continue;const p
 function drawMe(){
   const dn=doneN(),ac=accum(),cert=done(24);let body="";
   if(tab==="days")body=`<div class="dl">${cfg.days.map((d,i)=>{const o=isOpen(i),s=score(i),pc=s.tot?s.n/s.tot:0;return `<div class="dr" data-go="${i}" style="${o?"":"opacity:.45"}">${dcal(i)}<div><b>اليوم ${ar(i+1)} · ${WD[i]}</b><div class="mini"><i style="width:${pc*100}%"></i></div></div><span class="sc">${o?(pc===1?"✅":ar(s.n)+"/"+ar(s.tot)):"🔒"}</span></div>`}).join("")}</div>`;
-  else if(tab==="acc")body=ac.length?`<p class="hint" style="margin-bottom:8px">الدروس اللي فاتتك في الأيام اللي فتحت… خلّصها وعلّم عليها من هنا 👇</p><div class="dl">${ac.map(a=>`<div class="acc"><div><b>${esc(a.x.t)}</b><small>اليوم ${ar(a.i+1)} · ${WD[a.i]} · ${sjName(a.x.s)}</small></div><button class="box ${a.v[0]?"on":""}" data-ak="${a.i}.${a.k}.0" title="ذاكرت"></button><button class="box y ${a.v[1]?"on":""}" data-ak="${a.i}.${a.k}.1" title="حليت"></button></div>`).join("")}</div>`:`<div class="empty"><span>🎯</span>مفيش تراكمات… كل اللي فتح خلّصته. عاش!</div>`;
+  else if(tab==="acc")body=ac.length?`<p class="hint" style="margin-bottom:8px">مهام النهاردة اللي لسه ما خلصتش علّم عليها من هنا أو من صفحة اليوم 👇 والأيام اللي عدّت مقفولة 🔒</p><div class="dl">${ac.map(a=>{const past=isPast(a.i);return `<div class="acc"><div><b>${esc(a.x.t)}</b><small>اليوم ${ar(a.i+1)} · ${WD[a.i]} · ${sjName(a.x.s)}${past?" · 🔒 عدى":""}</small></div><button class="box ${a.v[0]?"on":""}" data-ak="${a.i}.${a.k}.0" title="${past?"🔒 اليوم ده عدى":"ذاكرت"}" aria-label="ذاكرت${past?" — مقفول":""}" ${past?"disabled":""}></button><button class="box y ${a.v[1]?"on":""}" data-ak="${a.i}.${a.k}.1" title="${past?"🔒 اليوم ده عدى":"حليت"}" aria-label="حليت${past?" — مقفول":""}" ${past?"disabled":""}></button></div>`}).join("")}</div>`:`<div class="empty"><span>🎯</span>مفيش تراكمات… كل اللي فتح خلّصته. عاش!</div>`;
   $("#meL").innerHTML=`<div class="bar"><button class="back" data-close>→</button><b>👤 ${esc(U?U.name:"")}</b></div><div class="inner">
    <div class="prog pnl" style="margin:0 0 14px;max-width:none"><div class="ring">${ring(dn/25,dn)}</div><div class="pst" style="grid-template-columns:1fr 1fr"><div><b>${ar(dn)}</b><span>أيام خلصتها</span></div><div><b>${ar(ac.length)}</b><span>تراكمات</span></div></div></div>
    <div class="tabs"><button data-t="days" class="${tab==="days"?"on":""}">📅 أيامي</button><button data-t="acc" class="${tab==="acc"?"on":""}">📌 التراكمات ${ac.length?"("+ar(ac.length)+")":""}</button></div>${body}
@@ -584,7 +586,7 @@ $("#meL").addEventListener("click",e=>{
   if(e.target.closest("[data-close]"))return history.back();
   const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;drawMe();return}
   const g=e.target.closest("[data-go]");if(g){const i=+g.dataset.go;if(isOpen(i)){$("#meL").classList.add("hide");history.replaceState({d:i},"","#day-"+(i+1));openDay(i,false)}return}
-  const a=e.target.closest("[data-ak]");if(a){const[i,k,j]=a.dataset.ak.split(".").map(Number);const p=dp(i);p.t=p.t||{};const v=p.t[k]||[0,0];v[j]=v[j]?0:1;p.t[k]=v;saveP();drawMe();render();if(done(i)){confetti();toast("✅ كده اليوم "+ar(i+1)+" خلص")}return}
+  const a=e.target.closest("[data-ak]");if(a){const[i,k,j]=a.dataset.ak.split(".").map(Number);if(isPast(i)){toast("🔒 اليوم ده عدى — التعليم مقفول فيه");return}const p=dp(i);p.t=p.t||{};const v=p.t[k]||[0,0];v[j]=v[j]?0:1;p.t[k]=v;saveP();drawMe();render();if(done(i)){confetti();toast("✅ كده اليوم "+ar(i+1)+" خلص")}return}
   if(e.target.closest("[data-cert]"))return showCert();
   if(e.target.closest("[data-inst]"))return install();
   if(e.target.closest("[data-spec]")){onboard("sp",{name:U.name,only:1});return}
