@@ -54,8 +54,8 @@ body.lt .tb{border:2px solid var(--edge);box-shadow:3px 3px 0 var(--edge)}
 
 /* الهيرو */
 .hero{text-align:center;padding:10px 6px 4px;position:relative}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:var(--sk);border:1.5px dashed #ffffff66;font-size:13.5px;animation:rise .6s var(--ease) both}
-body.lt .badge{background:#fffdf7;border:2px solid var(--edge);box-shadow:3px 3px 0 var(--edge);border-radius:99px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:var(--sk);border:1.5px dashed #ffffff66;background:color-mix(in srgb,var(--panel) 55%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:13.5px;animation:rise .6s var(--ease) both}
+body.lt .badge{background:#fffdf7b3;border:2px solid var(--edge);box-shadow:3px 3px 0 var(--edge);border-radius:99px}
 .badge b{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:ping 1.8s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 9px #3ddc9700}0%{box-shadow:0 0 0 0 #3ddc9788}}
 .hero h1{font-family:KOM;font-weight:400;font-size:clamp(48px,13vw,104px);line-height:1.2;margin:14px 0 0;background:linear-gradient(100deg,#fff 10%,#fff7c9 40%,var(--gold) 65%,#fff 95%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .7s .08s var(--ease) both,shine 7s linear infinite;filter:drop-shadow(0 0 18px #ffffff22)}
@@ -72,15 +72,15 @@ body.lt .kick{color:#e5484d}
 .days10{display:inline-block;position:relative;font-family:KOM;font-size:clamp(24px,6.5vw,36px);margin-top:2px;animation:rise .7s .16s var(--ease) both}
 .days10::after{content:"";position:absolute;right:-8px;left:-8px;bottom:-4px;height:7px;border-radius:50%;border-bottom:3px solid var(--gold);transform:rotate(-1.4deg)}
 body.lt .days10::after{border-color:#e5484d}
-.intro{max-width:560px;margin:14px auto 0;color:var(--mut);font-size:15.5px;animation:rise .7s .24s var(--ease) both}
+.intro{max-width:560px;margin:14px auto 0;color:var(--mut);font-size:15.5px;animation:rise .7s .24s var(--ease) both;padding:10px 16px;border-radius:18px;background:color-mix(in srgb,var(--bg) 45%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .intro b{color:var(--tx)}
-.trk{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13.5px;font-weight:700;padding:5px 14px;border-radius:var(--sk2);border:1.5px dashed var(--line)}
+.trk{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13.5px;font-weight:700;padding:5px 14px;border-radius:var(--sk2);border:1.5px dashed var(--line);background:color-mix(in srgb,var(--panel) 55%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 body.lt .trk{border:2px solid var(--edge);border-radius:99px;background:#fffdf7}
 .trk button{color:var(--gold);text-decoration:underline}body.lt .trk button{color:#e5484d}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 
 /* لوحات */
-.pnl{background:var(--panel);border:2px solid var(--edge);border-radius:var(--sk);box-shadow:var(--shadow),inset 0 0 0 5px var(--panel),inset 0 0 0 6px #ffffff1f}
+.pnl{background:color-mix(in srgb,var(--panel) 66%,transparent);-webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);border:2px solid var(--edge);border-radius:var(--sk);box-shadow:var(--shadow),inset 0 0 0 1px #ffffff1f}
 body.lt .pnl{box-shadow:var(--shadow)}
 .prog{margin:22px auto 0;max-width:760px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;animation:rise .7s .3s var(--ease) both}
 .ring{width:96px;height:96px;position:relative}
@@ -160,12 +160,12 @@ body.lt .cust{color:#e5484d}
 .day.today{border-color:var(--gold);box-shadow:0 0 0 4px #ffd86633,var(--shadow)}
 body.lt .day.today{border-color:var(--edge);box-shadow:-5px 6px 0 #e5484d}
 .day.done{border-color:var(--ok)}
-.day.failed{border-color:#e5484d;background:color-mix(in srgb,#e5484d 16%,var(--panel));box-shadow:0 0 0 3px #e5484d55,var(--shadow)}
-body.lt .day.failed{background:#ffe3e3;box-shadow:-5px 6px 0 #e5484d}
-.day.failed .st{background:#e5484d;color:#fff;border-color:#e5484d}
-.day.failed .dh .t small{color:#ff9aa5;font-weight:700}
-body.lt .day.failed .dh .t small{color:#b4232a}
-.blame{margin-top:10px;padding:9px 12px;border-radius:12px;background:#e5484d;color:#fff;font-size:13.5px;font-weight:700;line-height:1.6}
+.day.failed{border-color:#7a1220;background:color-mix(in srgb,#5c0a14 58%,transparent);box-shadow:0 0 0 3px #5c0a1488,var(--shadow)}
+body.lt .day.failed{background:color-mix(in srgb,#5c0a14 16%,#fffdf7);border-color:#5c0a14;box-shadow:-5px 6px 0 #5c0a14}
+.day.failed .st{background:#4a060e;color:#fff;border-color:#7a1220}
+.day.failed .dh .t small{color:#f2bcc2;font-weight:700}
+body.lt .day.failed .dh .t small{color:#5c0a14}
+.blame{margin-top:10px;padding:9px 12px;border-radius:12px;background:linear-gradient(160deg,#5c0a14,#3d050c);color:#fff;box-shadow:inset 0 0 0 1px #ffffff26;font-size:13.5px;font-weight:700;line-height:1.6}
 .blame b{display:block;font-family:KOM;font-weight:400;font-size:15px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:var(--sk2);font-family:KOM;font-size:16px;background:var(--panel);border:2px solid var(--edge);box-shadow:var(--shadow);transition:transform .15s}
@@ -220,6 +220,8 @@ body.lt .box{border-style:solid;background:#fff}
 body.lt .box.on{background:var(--ok);color:#fff;box-shadow:2px 2px 0 var(--edge);border-color:var(--edge)}
 body.lt .box.y.on{background:#2563eb}
 .box.on::after{content:"✓";font-weight:900}
+#dayL .box:disabled{cursor:not-allowed}
+#dayL .box:not(.on):disabled{opacity:.5}
 .card{padding:16px 16px;margin-top:22px}
 .card h4{font-family:KOM;font-weight:400;font-size:22px;display:flex;align-items:center;gap:8px}
 .hint{font-size:13.5px;color:var(--mut)}
@@ -354,10 +356,10 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
 
 
 <div id="dayL" class="layer hide"><div class="bar"><button class="back" data-close="">→</button><b>اليوم ١ · الأربعاء</b></div><div class="inner">
-  <div class="paper pnl"><div class="ph"><div class="dcal "><i>نوفمبر</i><b>٢٥</b></div><button class="edit-b" data-edit="">✏️ عدّل</button><span class="tab">مطلوب منك النهارده ✍️</span><h3>مهام اليوم</h3><p>الجمعة ١٨ ديسمبر · 🏫 جدول المدرسة</p></div>
+  <div class="paper pnl"><div class="ph"><div class="dcal "><i>نوفمبر</i><b>٢٥</b></div><span class="edit-b" aria-label="التعديل والتعليم مقفولين">🔒 مقفول</span><span class="tab">مطلوب منك النهارده ✍️</span><h3>مهام اليوم</h3><p>الجمعة ١٨ ديسمبر · 🏫 جدول المدرسة</p></div>
    <div class="pbar"><i style="width:100%"></i></div><div class="plbl" id="plbl"><span>🎉 خلّصت اليوم كله!</span><span>١٠٠٪</span></div>
    <div class="thead"><span>الدرس</span><span>ذاكرت</span><span>حليت</span></div>
-   <div class="task"><div class="tt"><span class="sj c-en">إنجليزي</span><div><b>Lesson 3 · Unit 3</b><small>كلمات</small></div></div><button class="box on" data-tk="0.0" aria-label="ذاكرت"></button><button class="box y on" data-tk="0.1" aria-label="حليت"></button></div><div class="task"><div class="tt"><span class="sj c-hi">تاريخ</span><div><b>التحولات الكبرى في العصر الوسيط</b><small>الدرس الثالث · الوحدة الأولى</small></div></div><button class="box on" data-tk="1.0" aria-label="ذاكرت"></button><button class="box y on" data-tk="1.1" aria-label="حليت"></button></div><div class="task"><div class="tt"><span class="sj c-ar">عربي</span><div><b>الأسماء الخمسة</b><small>نحو</small></div></div><button class="box on" data-tk="2.0" aria-label="ذاكرت"></button><button class="box y on" data-tk="2.1" aria-label="حليت"></button></div><div class="task"><div class="tt"><span class="sj c-ar">عربي</span><div><b>القصة · الفصل الثاني</b><small>عودة الروح</small></div></div><button class="box on" data-tk="3.0" aria-label="ذاكرت"></button><button class="box y on" data-tk="3.1" aria-label="حليت"></button></div></div>
+   <div class="task"><div class="tt"><span class="sj c-en">إنجليزي</span><div><b>Lesson 3 · Unit 3</b><small>كلمات</small></div></div><button class="box on" data-tk="0.0" aria-label="ذاكرت" title="🔒 مقفول" disabled></button><button class="box y on" data-tk="0.1" aria-label="حليت" title="🔒 مقفول" disabled></button></div><div class="task"><div class="tt"><span class="sj c-hi">تاريخ</span><div><b>التحولات الكبرى في العصر الوسيط</b><small>الدرس الثالث · الوحدة الأولى</small></div></div><button class="box on" data-tk="1.0" aria-label="ذاكرت" title="🔒 مقفول" disabled></button><button class="box y on" data-tk="1.1" aria-label="حليت" title="🔒 مقفول" disabled></button></div><div class="task"><div class="tt"><span class="sj c-ar">عربي</span><div><b>الأسماء الخمسة</b><small>نحو</small></div></div><button class="box on" data-tk="2.0" aria-label="ذاكرت" title="🔒 مقفول" disabled></button><button class="box y on" data-tk="2.1" aria-label="حليت" title="🔒 مقفول" disabled></button></div><div class="task"><div class="tt"><span class="sj c-ar">عربي</span><div><b>القصة · الفصل الثاني</b><small>عودة الروح</small></div></div><button class="box on" data-tk="3.0" aria-label="ذاكرت" title="🔒 مقفول" disabled></button><button class="box y on" data-tk="3.1" aria-label="حليت" title="🔒 مقفول" disabled></button></div></div>
   <div class="card pnl"><h4>💭 تقييم اليوم</h4><div class="hint">كان يومك عامل إزاي النهارده؟</div><div class="moods"><button class="mood on" data-m="0"><span>😫</span>تعبان</button><button class="mood " data-m="1"><span>😕</span>مش أوي</button><button class="mood " data-m="2"><span>😐</span>عادي</button><button class="mood " data-m="3"><span>🙂</span>كويس</button><button class="mood " data-m="4"><span>🤩</span>جامد جدًا</button></div><textarea class="note" id="note" placeholder="اكتب حاجة عن يومك… إيه اللي كان صعب؟ إيه اللي فرّحك؟"></textarea></div>
   <div class="card pnl"><h4>🕌 لو إنت مسلم</h4><div class="hint">علّم على اللي عملته النهارده… ربنا يتقبل منك 🤍</div>
    <div class="pray"><button class="pr on" data-pr="0"><span>🌅</span>الفجر</button><button class="pr on" data-pr="1"><span>☀️</span>الظهر</button><button class="pr on" data-pr="2"><span>🌤️</span>العصر</button><button class="pr on" data-pr="3"><span>🌇</span>المغرب</button><button class="pr on" data-pr="4"><span>🌙</span>العشاء</button><button class="pr " data-pr="5"><span>✨</span>قيام الليل</button><button class="pr on" data-pr="6"><span>📖</span>وِردك من القرآن</button></div>
@@ -475,7 +477,7 @@ function ring(p,n){const r=40,c=2*Math.PI*r;return `<svg viewBox="0 0 96 96"><ci
 function cd(ms){if(ms<=0)return"دلوقتي";const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?`${ar(d)} يوم و${ar(h)} ساعة`:h?`${ar(h)} ساعة و${ar(m)} دقيقة`:`${ar(Math.max(1,m))} دقيقة`}
 function render(){
   const dn=doneN(),op=openN(),now=new Date();
-  {const r=44,c=2*Math.PI*r,seg=c/25,gap=2;let g="";for(let k=0;k<25;k++){g+=`<circle cx="50" cy="50" r="${r}" fill="none" style="stroke:${done(k)?"var(--gold)":failed(k)?"#e5484d":"var(--line)"}" stroke-width="10" stroke-dasharray="${seg-gap} ${c-seg+gap}" stroke-dashoffset="${-k*seg}"/>`}
+  {const r=44,c=2*Math.PI*r,seg=c/25,gap=2;let g="";for(let k=0;k<25;k++){g+=`<circle cx="50" cy="50" r="${r}" fill="none" style="stroke:${done(k)?"var(--gold)":failed(k)?"#8a1420":"var(--line)"}" stroke-width="10" stroke-dasharray="${seg-gap} ${c-seg+gap}" stroke-dashoffset="${-k*seg}"/>`}
    $("#hRing").innerHTML=`<svg viewBox="0 0 100 100">${g}</svg><b>${ar(dn)}<small>من ٢٥</small></b>`}
   $("#dates").textContent=`${WD[0]} ${fmtD(dayDate(0))} ← ${WD[24]} ${fmtD(dayDate(24))}`;
   $("#calT").innerHTML=`<i>${mon(now)}</i><b>${dnum(now)}</b><small>${cz(now,{weekday:"long"})}</small>`;
@@ -504,7 +506,7 @@ function onboard(step=1,u={}){
     $("#spok").onclick=()=>{if(!pick)return toast("اختار مادة التخصص الأول 🎯");if(u.only){U.spec=pick;LS.set("m28_user",U);closeM();render();toast("✅ اتسجلت مادة التخصص");return}onboard(2,{name:u.name,spec:pick})};return}
   if(step===2){modal(`<div class="big">🎒</div><h3>الأسبوع ده اليوم الدوار مدرسة؟</h3><p>جدولك الأساسي: مدرسة أربع وخميس، وسنتر تاريخ أحد وثلاثاء وخميس. لو اليوم الدوار (أحد/اثنين/ثلاثاء) بقى مدرسة الأسبوع ده، علّمه هنا — مهام جدولك المكتوب زي ما هي من غير أي تغيير.</p><div class="choice"><button data-s="1"><span>🏫</span><div><b>أيوه، اليوم الدوار مدرسة</b><small>اليوم الدوار مدرسة الأسبوع ده</small></div></button><button data-s="0"><span>🏠</span><div><b>لأ، اليوم الدوار فاضي</b><small>جدولك الأساسي الكامل</small></div></button></div>`);
     document.querySelectorAll("#modal [data-s]").forEach(b=>b.onclick=()=>onboard(3,{name:u.name,spec:u.spec,school:b.dataset.s==="1"}));return}
-  const sc=u.school,camp=`<div><span>⛺</span><span>الكامب كله <b>٢٥ يوم</b>، من ${WD[0]} ${fmtD(dayDate(0))} لحد ${WD[24]} ${fmtD(dayDate(24))}. أول يومين عدّوا من غير ١٠٠٪ ومتعلمين بالأحمر، وأي يوم يعدي من غير ١٠٠٪ هيبقى أحمر. كل يوم بيفتح لوحده الساعة ١٢ بالليل، وتعلّم فيه على «ذاكرت» و«حليت».</span></div><div><span>📚</span><span>الجدول ده <b>موادك الأربعة</b>: عربي وإنجليزي وتاريخ وبرمجة (1)–(23).${sc?" ومادة التخصص بتاعتك إنت هتنظمها مع نفسك.":""}</span></div><div><span>${(SPECS.find(x=>x[0]===u.spec)||[,"","🎯"])[2]}</span><span>مادة التخصص بتاعتك <b>${(SPECS.find(x=>x[0]===u.spec)||[,""])[1]}</b>: تقدر تضيف مهامها في أي يوم مفتوح من زرار «✏️ عدّل».</span></div>`;
+  const sc=u.school,camp=`<div><span>⛺</span><span>الكامب كله <b>٢٥ يوم</b>، من ${WD[0]} ${fmtD(dayDate(0))} لحد ${WD[24]} ${fmtD(dayDate(24))}. أول يومين عدّوا من غير ١٠٠٪ ومتعلمين بالأحمر، وأي يوم يعدي من غير ١٠٠٪ هيبقى أحمر. كل يوم بيفتح لوحده الساعة ١٢ بالليل، وتشوف فيه مهامك، والتعليم على «ذاكرت» و«حليت» من تبويب «التراكمات» في صفحتك.</span></div><div><span>📚</span><span>الجدول ده <b>موادك الأربعة</b>: عربي وإنجليزي وتاريخ وبرمجة (1)–(23).${sc?" ومادة التخصص بتاعتك إنت هتنظمها مع نفسك.":""}</span></div><div><span>${(SPECS.find(x=>x[0]===u.spec)||[,"","🎯"])[2]}</span><span>مادة التخصص بتاعتك <b>${(SPECS.find(x=>x[0]===u.spec)||[,""])[1]}</b>: نظّم مهامها مع نفسك جنب جدول الكامب.</span></div>`;
   const nt=sc?`<div><span>🏫</span><span>المدرسة مش عائق كبير بالنسبة لك، المهم تنظم وقتك لما ترجع منها.</span></div><div><span>😴</span><span>لو إنت من النوع اللي بيحب ينام: نام شوية لما ترجع، وبعدها قوم خلّص اللي وراك.</span></div><div><span>⚡</span><span>لو مش بتحب تنام وبتقدر تكمل اليوم: كمّل وخلّص حاجتك كلها وبعدين نام.</span></div><div><span>💛</span><span>وبإذن الله المحتوى خفيف عليك شوية، ومفيش ضغط مع المدرسة.</span></div>`
    :`<div><span>⏳</span><span>إنت مش رايح المدرسة… لازم تحس بقيمة الوقت ده. تخيّل إن عندك وقت كبير جدًا تقدر تخلّص فيه <b>أكتر من نص اللي عليك</b> في فترة الصبح بس لحد الضهر.</span></div><div><span>😴</span><span>ممكن تنام بعد الضهر، وبقية اليوم، سواء عندك دروس أو لأ، تخلّص الباقي بكل هدوء.</span></div><div><span>🔥</span><span>استغل الوقت ده كويس… الأيام دي هتفرق معاك جدًا.</span></div>`;
   modal(`<div class="big">${sc?"🏫":"🏠"}</div><h3>تنويه مهم يا ${esc(u.name.split(" ")[0])} 👇</h3><div class="nl">${nt}${camp}</div><button class="btn pri wide" id="ok">فهمت… يلا نبدأ الكامب 🔥</button>`);
@@ -527,9 +529,9 @@ function drawDay(){
   const body=editing?`<div class="thead" style="grid-template-columns:1fr"><span>✏️ عدّل مهامك زي ما يناسبك: غيّر، ضيف، أو امسح</span></div>${ed.map((x,k)=>`<div class="edrow"><select data-es="${k}">${opt(x.s)}</select><div class="in"><input data-et="${k}" value="${esc(x.t)}" placeholder="اسم الدرس"><input data-ed="${k}" value="${esc(x.d)}" placeholder="تفاصيل صغيرة (اختياري)"></div><button class="del" data-ex="${k}" aria-label="امسح">✕</button></div>`).join("")}<div class="edbar"><button class="btn" data-eadd>➕ ضيف مهمة</button><button class="btn" data-ereset>↩️ رجّع الأصل</button></div><div class="edbar"><button class="btn pri" data-esave>💾 حفظ التعديل</button><button class="btn" data-ecancel>إلغاء</button></div>`
    :`<div class="pbar"><i style="width:${pc*100}%"></i></div><div class="plbl" id="plbl"></div>
    <div class="thead"><span>الدرس</span><span>ذاكرت</span><span>حليت</span></div>
-   ${ts.map((x,k)=>{const v=(p.t||{})[k]||[];return `<div class="task"><div class="tt"><span class="sj c-${x.s}">${sjName(x.s)}</span><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div></div><button class="box ${v[0]?"on":""}" data-tk="${k}.0" aria-label="ذاكرت"></button><button class="box y ${v[1]?"on":""}" data-tk="${k}.1" aria-label="حليت"></button></div>`}).join("")}`;
+   ${ts.map((x,k)=>{const v=(p.t||{})[k]||[];return `<div class="task"><div class="tt"><span class="sj c-${x.s}">${sjName(x.s)}</span><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div></div><button class="box ${v[0]?"on":""}" data-tk="${k}.0" aria-label="ذاكرت — مقفول" title="🔒 مقفول" disabled></button><button class="box y ${v[1]?"on":""}" data-tk="${k}.1" aria-label="حليت — مقفول" title="🔒 مقفول" disabled></button></div>`}).join("")}`;
   $("#dayL").innerHTML=`<div class="bar"><button class="back" data-close>→</button><b>اليوم ${ar(i+1)} · ${WD[i]}</b></div><div class="inner">
-  <div class="paper pnl"><div class="ph">${dcal(i)}${editing?"":`<button class="edit-b" data-edit>✏️ عدّل</button>`}<span class="tab">مطلوب منك النهارده ✍️</span><h3>مهام اليوم</h3><p>${WD[i]} ${fmtD(dayDate(i))} · ${U&&U.school?"🏫 نسخة اليوم الدوار مدرسة":"🏠 جدولك الأساسي"}</p></div>
+  <div class="paper pnl"><div class="ph">${dcal(i)}<span class="edit-b" aria-label="التعديل والتعليم مقفولين">🔒 مقفول</span><span class="tab">مطلوب منك النهارده ✍️</span><h3>مهام اليوم</h3><p>${WD[i]} ${fmtD(dayDate(i))} · ${U&&U.school?"🏫 نسخة اليوم الدوار مدرسة":"🏠 جدولك الأساسي"}</p></div>
    ${FLEX[i]?`<div class="hint" style="background:var(--gold);color:#12382f;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:700">🌀 ${FLEX[i]}</div>`:""}${NOTES[i]?`<div class="hint" style="border:2px dashed var(--gold);border-radius:12px;padding:10px 12px;margin:10px 0">💡 ${NOTES[i]}</div>`:""}${failed(i)?`<div class="blame" style="margin:10px 0"><b>❌ فشلت في اليوم ده</b>${BLAME[i%BLAME.length]}</div>`:""}${CENTER.has(i)?`<div class="hint" style="margin:10px 0">🏫 سنتر تاريخ النهاردة</div>`:""}
    ${body}</div>
   <div class="card pnl"><h4>💭 تقييم اليوم</h4><div class="hint">كان يومك عامل إزاي النهارده؟</div><div class="moods">${MOODS.map((m,k)=>`<button class="mood ${p.m===k?"on":""}" data-m="${k}"><span>${m[0]}</span>${m[1]}</button>`).join("")}</div><textarea class="note" id="note" placeholder="اكتب حاجة عن يومك… إيه اللي كان صعب؟ إيه اللي فرّحك؟">${esc(p.note||"")}</textarea></div>
@@ -544,6 +546,7 @@ function upLbl(){const pc=pct(cur);$("#dayL .pbar i").style.width=pc*100+"%";$("
 $("#dayL").addEventListener("click",e=>{
   if(e.target.closest("[data-close]"))return history.back();
   const p=dp(cur);
+  if(e.target.closest("[data-edit],[data-tk],[data-eadd],[data-ereset],[data-ex],[data-esave],[data-ecancel]")){toast("🔒 التعديل والتعليم مقفولين من صفحة اليوم");return}
   if(e.target.closest("[data-edit]")){editing=true;ed=JSON.parse(JSON.stringify(tasks(cur)));drawDay();return}
   if(e.target.closest("[data-ecancel]")){editing=false;drawDay();return}
   if(e.target.closest("[data-eadd]")){ed.push({s:U&&U.spec?"sp":"ar",t:"",d:""});drawDay();const ins=document.querySelectorAll("#dayL [data-et]");ins[ins.length-1].focus();return}
@@ -671,7 +674,7 @@ function drawA3(cv){
   const top=490,gap=40,cols=5,rows=Math.ceil(cfg.days.length/cols),cw=(Wd-340-gap*(cols-1))/cols,ch=(Hd-top-260-gap*(rows-1))/rows;
   cfg.days.forEach((d,i)=>{const row=Math.floor(i/cols),col=i%cols,X=Wd-170-(col+1)*cw-col*gap,Y=top+row*(ch+gap);
     if(lt){x.fillStyle=C.line;rr(X-14,Y+16,cw,ch,30);x.fill()}
-    x.fillStyle=failed(i)?(lt?"#ffe3e3":"#4a1f24"):C.card;rr(X,Y,cw,ch,30);x.fill();x.lineWidth=failed(i)?8:(lt?6:4);x.strokeStyle=failed(i)?"#e5484d":C.line;if(!lt)x.setLineDash([]);x.stroke();if(failed(i)){x.fillStyle="#e5484d";x.font="44px KOM";x.textAlign="left";x.fillText("❌ فشلت",X+40,Y+84);x.textAlign="right"}
+    x.fillStyle=failed(i)?(lt?"#e9cdd0":"#3d0a10"):C.card;rr(X,Y,cw,ch,30);x.fill();x.lineWidth=failed(i)?8:(lt?6:4);x.strokeStyle=failed(i)?"#5c0a14":C.line;if(!lt)x.setLineDash([]);x.stroke();if(failed(i)){x.fillStyle="#5c0a14";x.font="44px KOM";x.textAlign="left";x.fillText("❌ فشلت",X+40,Y+84);x.textAlign="right"}
     // كالندر
     const cx=X+cw-40-130,cy=Y+36;x.fillStyle="#fff";rr(cx,cy,130,150,22);x.fill();if(lt){x.strokeStyle=C.line;x.lineWidth=4;x.stroke()}
     x.fillStyle="#e5484d";x.beginPath();x.roundRect(cx,cy,130,44,[22,22,0,0]);x.fill();x.fillStyle="#fff";x.font="30px Hacen";x.textAlign="center";x.fillText(mon(dayDate(i)),cx+65,cy+33);
